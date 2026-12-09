@@ -10,7 +10,7 @@
 - **Menu**: categories (add / remove / photo) and items (photo, price, category).
 - **My profile**: photo, name, password (staff and customers).
 
-Customers use the home page `/`; staff sign in at `/staff` (a small link under the customer login). Staff: new online orders pulse on the Orders page with a sound.
+Customers use the home page `/`; staff sign in at `/staff` (there is no staff link on the customer site, so share the `/staff` address with your team). Staff: new online orders pulse on the Orders page with a sound.
 
 ## 48mm thermal printer
 Print dialog: choose the thermal printer, paper 48mm, Margins None, Scale 100%, Headers/footers off.
@@ -102,3 +102,15 @@ The default logo and app icons come from `public/logo-full.png`, `public/logo-ma
 - **Reports**: choose Today, 7 days or This month; the chosen button turns orange and every figure follows it.
 - **Customer menu**: all categories sit in one scrolling strip, the dishes are listed in sections, tapping a category scrolls to it, and a compact category bar sticks to the top while scrolling. Press and hold a dish, then drag it onto the cart.
 - **Discounts**: on each dish in Menu, set a percentage and choose whether to show it to customers.
+
+## Customer site
+- Customers can browse and fill the cart without an account. They sign in (or register) only at checkout; **My orders** and **Profile** also ask them to sign in.
+- Sign in works with `07...` or `+256...` numbers, whichever way the customer registered.
+- Home shows every category as a card, then all dishes. Tapping a category opens its own page with a scrollable category bar on top.
+- Orders can carry a **comment**. It shows on the order, the receipt and the rider's screen.
+- Local foods: **All foods** ticks every side.
+
+## Cancellation, payment and money
+- Customers and staff choose a reason from a short list when cancelling (edit the list in **Settings**). Reports show how many orders were cancelled and why.
+- Admin can change a paid order's payment method between Cash, MTN and Airtel (the mobile money fee is added or removed automatically). Orders where a rider collected cash cannot be changed.
+- **Expenses** (admin): record money spent. Reports show expenses and **net profit** (sales minus expenses), and the Excel report has an Expenses sheet and a Cancelled-by-reason section.

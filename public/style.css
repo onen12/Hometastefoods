@@ -206,3 +206,15 @@ input,select,textarea{font-size:16px}img,svg,video{max-width:100%}
 .steps{margin:8px 0 14px;padding-left:20px;display:grid;gap:8px}.codelink{color:var(--deep);text-decoration:none}.dialbtn{text-decoration:none;margin:2px 0}
 
 .qd{display:grid;gap:8px;border:1px dashed var(--line);border-radius:12px;padding:10px}.qrow{display:grid;grid-template-columns:90px 1fr;gap:8px;align-items:center}.qrow input[type=number]{height:40px}.qd .cbx{margin:0!important}
+/* v3: category cards + category page bar, select in fields */
+.fld select{padding-left:44px}
+.ccards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:6px}
+.ccard{display:grid;align-content:start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}.ccard:active{transform:scale(.98)}
+.ccard .pic{border-radius:0;aspect-ratio:16/11}.ccard .ccn{display:grid;gap:2px;padding:10px 12px}.ccard .ccn b{font-size:15px}.ccard .ccn small{color:var(--mut)}
+@media(min-width:700px){.ccards{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1100px){.ccards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cbar2{position:sticky;top:var(--topH,58px);z-index:15;display:flex;align-items:center;gap:8px;margin:-4px -14px 14px;padding:8px 14px;background:rgba(246,244,241,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+@media(min-width:700px){.cbar2{margin:-4px -18px 14px;padding:8px 18px}}
+.cbar2 .bk{flex:0 0 auto;background:#fff;border:1.5px solid var(--line)}
+.cbar2 .cscroll{display:flex;gap:8px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}.cbar2 .cscroll::-webkit-scrollbar{height:0}
+.cbar2 .cat{flex:0 0 auto;display:flex;align-items:center;gap:8px;width:auto;padding:5px 14px 5px 5px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-size:13px;font-weight:600;white-space:nowrap}
+.cbar2 .cat .pic{width:30px;height:30px;margin:0;outline:0;font-size:0}.cbar2 .cat.on{background:var(--brand);color:#fff;border-color:var(--brand)}.cbar2 .cat.on span{color:#fff}

@@ -55,3 +55,6 @@ alter table orders add column if not exists cancelled_by text;
 alter table orders add column if not exists cancelled_at timestamptz;
 alter table orders add column if not exists delivery_km integer;
 alter table offers add column if not exists quick boolean not null default false;
+alter table orders add column if not exists comment text default '';
+create table if not exists expenses(id serial primary key,spent_on date not null,category text not null default 'General',note text default '',amount integer not null check(amount>0),created_by integer references users(id) on delete set null,created_at timestamptz default now());
+create index if not exists expenses_idx on expenses(spent_on);

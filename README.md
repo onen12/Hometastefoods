@@ -114,3 +114,11 @@ The default logo and app icons come from `public/logo-full.png`, `public/logo-ma
 - Customers and staff choose a reason from a short list when cancelling (edit the list in **Settings**). Reports show how many orders were cancelled and why.
 - Admin can change a paid order's payment method between Cash, MTN and Airtel (the mobile money fee is added or removed automatically). Orders where a rider collected cash cannot be changed.
 - **Expenses** (admin): record money spent. Reports show expenses and **net profit** (sales minus expenses), and the Excel report has an Expenses sheet and a Cancelled-by-reason section.
+
+## Latest changes
+- **Home page** (Glovo style): delivery-location pill, search, coloured category tiles, a swipeable Special offers banner row, then a row for every category with "See all". Tapping a category opens its own page.
+- **Sides with headings:** in Settings, write sides as groups, e.g. `Starches: Rice, Posho, Matooke; Vegetables: Pumpkin, Cabbage`. Customers see a bold subheading per group, and All foods ticks every side. A plain list like `Rice, Posho` still works.
+- **Admin can add a new side** straight from the sides list on any dish (Add new item box, optional group). It is saved to Settings immediately.
+- **Reject order:** the new-order alarm now has Reject order instead of Silence. The staff member picks a reason (edit the list in Settings); the customer is told and sees it on their order. An order that has already been accepted cannot be rejected.
+- **Deleted orders can be restored:** Orders has a Deleted tab (admin only) with a Restore button. Restoring brings back the same order number, items and totals and re-deducts stock. Deleting still needs the cancellation PIN.
+- **Reports and Expenses** have a **Yesterday** range.

@@ -240,3 +240,11 @@ input,select,textarea{font-size:16px}img,svg,video{max-width:100%}
 .sgh{margin:14px 0 6px;font-size:14px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:var(--ink,#2b211a)}
 .sadd{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:12px;align-items:center}.sadd .btn.sm{height:48px;padding:0 16px}
 .payblk{display:grid;gap:6px}
+
+/* v5: centred group headings, descriptions */
+.sgh{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;margin:18px 0 8px;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.sgh::before,.sgh::after{content:"";flex:1;height:1px;background:var(--line)}
+.tdesc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:12px;line-height:1.3;margin:2px 0 4px}
+.mdesc{margin:8px 0 2px;color:var(--mut);font-size:14px;line-height:1.5}
+.descbox{width:100%;min-height:58px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font:inherit;resize:vertical;outline:0}.descbox:focus{border-color:var(--brand)}
+.nodesc{color:#b45309;font-weight:600}

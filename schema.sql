@@ -59,3 +59,4 @@ alter table orders add column if not exists comment text default '';
 create table if not exists expenses(id serial primary key,spent_on date not null,category text not null default 'General',note text default '',amount integer not null check(amount>0),created_by integer references users(id) on delete set null,created_at timestamptz default now());
 create index if not exists expenses_idx on expenses(spent_on);
 create table if not exists deleted_orders(order_id integer primary key,data jsonb not null,items jsonb not null default '[]',deleted_by text,deleted_at timestamptz default now());
+alter table products add column if not exists description text default '';

@@ -16,7 +16,7 @@ Customers use the home page `/`; staff sign in at `/staff` (there is no staff li
 Print dialog: choose the thermal printer, paper 48mm, Margins None, Scale 100%, Headers/footers off.
 
 ## Availability and order tracking
-- **Availability** page (admin): switch dishes on/off and set plates left. Plates drop automatically as orders come in; at 0 the dish shows Sold out. Settings lets you hide sold-out dishes instead.
+- **Availability** page (admin): switch items on/off and set plates left. Plates drop automatically as orders come in; at 0 the item shows Sold out. Settings lets you hide sold-out items instead.
 - **Orders**: tap Received / Preparing / Ready / On the way / Done. Customers see a live tracker and get a pop-up when the stage changes.
 
 ## Order alerts on phones
@@ -29,19 +29,19 @@ Print dialog: choose the thermal printer, paper 48mm, Margins None, Scale 100%, 
 Both the staff app (`/staff`) and the customer app (`/`) can be installed: tap **Install app** in the menu, or use the browser's Add to Home screen.
 
 ## Special offers and packing
-- **Special offers** (admin): pick a dish, a discount %, optional dates and weekdays. Prices update everywhere automatically.
-- **Menu**: each dish has a "Charge packing fee" switch. Soda, juice and water are switched off automatically.
+- **Special offers** (admin): pick an item, a discount %, optional dates and weekdays. Prices update everywhere automatically.
+- **Menu**: each item has a "Charge packing fee" switch. Soda, juice and water are switched off automatically.
 
 ## Mobile money fee and packing
 - Payments by MTN or Airtel add a fee per order (default UGX 1,000, change it in Settings) to cover withdrawal charges. Cash has no fee.
-- Soda, juice, tea and water have no packing fee (you can switch this per dish in Menu).
+- Soda, juice, tea and water have no packing fee (you can switch this per item in Menu).
 
 ## Fees
 - **Mobile Money fee** (Settings): UGX 1000 per order paid by MTN or Airtel, to cover withdrawal charges.
 - Packing is not charged on soda, juice, tea or water.
 
 ## Excel sales report
-Reports page (admin): pick dates and tap **Download Excel report**. The file has Summary, Orders, Items sold, Top dishes and Daily sales sheets (Kampala time).
+Reports page (admin): pick dates and tap **Download Excel report**. The file has Summary, Orders, Items sold, Top items and Daily sales sheets (Kampala time).
 
 ## Logo and icons
 The default logo and app icons come from `public/logo-full.png`, `public/logo-mark.png`, `public/icon-192.png`, `public/icon-512.png` and `public/favicon.ico`. A logo uploaded under Settings overrides the in-app logo.
@@ -65,9 +65,9 @@ The default logo and app icons come from `public/logo-full.png`, `public/logo-ma
 - Carts are saved on the device, so refreshing the page no longer empties the cart (customers and staff).
 - The menu has no "All" tab: customers see one category at a time, and searching looks across every category.
 
-## Local foods with sides, and side-dish packing
-- **Menu** (admin): switch **Served with sides (local food)** on for each sauce or local dish. Dishes in categories whose name contains "local" are switched on automatically.
-- **Settings**: the list of sides is editable (default Rice, Posho, Matooke, Pumpkin). Customers and staff tick one or more sides, or "Sauce only". Different plates can have different sides: add the dish again with other sides.
+## Local foods with sides, and side-item packing
+- **Menu** (admin): switch **Served with sides (local food)** on for each sauce or local item. Items in categories whose name contains "local" are switched on automatically.
+- **Settings**: the list of sides is editable (default Rice, Posho, Matooke, Pumpkin). Customers and staff tick one or more sides, or "Sauce only". Different plates can have different sides: add the item again with other sides.
 - Sides appear on the cart, order cards, rider screen, receipt and the Excel report.
 - **Packing per category**: each category has a **Packing fee** box on the Menu page (blank uses the default UGX 1000). Categories with "side" in the name were set to UGX 500 automatically.
 
@@ -81,8 +81,8 @@ The default logo and app icons come from `public/logo-full.png`, `public/logo-ma
 - The menu shows 6 categories with **View more**. The customer footer was removed.
 
 ## Options (scoops, sugar), availability groups, popular strip, live rider tracking
-- **Menu > each dish > Options**: set a label (e.g. Scoops, Spoons of sugar), smallest and largest number, starting number, how many are included free and the price per extra unit. Presets for ice cream and tea fill it in. Ice cream and tea dishes were set up automatically with no extra charge; set a price per extra scoop if you want one.
-- **Availability** is grouped by category: turn a whole category on or off, or tick several dishes and use Turn off / Turn on selected. Waitresses and cashiers can use Availability too.
+- **Menu > each item > Options**: set a label (e.g. Scoops, Spoons of sugar), smallest and largest number, starting number, how many are included free and the price per extra unit. Presets for ice cream and tea fill it in. Ice cream and tean itemes were set up automatically with no extra charge; set a price per extra scoop if you want one.
+- **Availability** is grouped by category: turn a whole category on or off, or tick several items and use Turn off / Turn on selected. Waitresses and cashiers can use Availability too.
 - The customer menu has a **Popular right now** strip (most ordered in the last 30 days) that scrolls sideways.
 - **Live rider tracking**: when a rider taps Pick up and start delivery, their phone shares its location every few seconds while the app is open. Staff tap **Track** on the order to see the customer pin, the rider and the route so far, with distance and an estimated arrival. Riders should keep the app open and allow location.
 
@@ -100,13 +100,13 @@ The default logo and app icons come from `public/logo-full.png`, `public/logo-ma
 - **Mobile Money**: the checkout has a **Dial to pay** button that opens the phone dialer with the merchant code and amount. The dial strings can be edited in Settings.
 - **Receipts** print automatically when an order is accepted (Start preparing or the Accept button). Turn it off in Settings. For silent printing to a thermal printer, open Chrome with kiosk printing enabled.
 - **Reports**: choose Today, 7 days or This month; the chosen button turns orange and every figure follows it.
-- **Customer menu**: all categories sit in one scrolling strip, the dishes are listed in sections, tapping a category scrolls to it, and a compact category bar sticks to the top while scrolling. Press and hold a dish, then drag it onto the cart.
-- **Discounts**: on each dish in Menu, set a percentage and choose whether to show it to customers.
+- **Customer menu**: all categories sit in one scrolling strip, the items are listed in sections, tapping a category scrolls to it, and a compact category bar sticks to the top while scrolling. Press and hold an item, then drag it onto the cart.
+- **Discounts**: on each item in Menu, set a percentage and choose whether to show it to customers.
 
 ## Customer site
 - Customers can browse and fill the cart without an account. They sign in (or register) only at checkout; **My orders** and **Profile** also ask them to sign in.
 - Sign in works with `07...` or `+256...` numbers, whichever way the customer registered.
-- Home shows every category as a card, then all dishes. Tapping a category opens its own page with a scrollable category bar on top.
+- Home shows every category as a card, then all items. Tapping a category opens its own page with a scrollable category bar on top.
 - Orders can carry a **comment**. It shows on the order, the receipt and the rider's screen.
 - Local foods: **All foods** ticks every side.
 
@@ -118,7 +118,13 @@ The default logo and app icons come from `public/logo-full.png`, `public/logo-ma
 ## Latest changes
 - **Home page** (Glovo style): delivery-location pill, search, coloured category tiles, a swipeable Special offers banner row, then a row for every category with "See all". Tapping a category opens its own page.
 - **Sides with headings:** in Settings, write sides as groups, e.g. `Starches: Rice, Posho, Matooke; Vegetables: Pumpkin, Cabbage`. Customers see a bold subheading per group, and All foods ticks every side. A plain list like `Rice, Posho` still works.
-- **Admin can add a new side** straight from the sides list on any dish (Add new item box, optional group). It is saved to Settings immediately.
+- **Admin can add a new side** straight from the sides list on any item (Add new item box, optional group). It is saved to Settings immediately.
 - **Reject order:** the new-order alarm now has Reject order instead of Silence. The staff member picks a reason (edit the list in Settings); the customer is told and sees it on their order. An order that has already been accepted cannot be rejected.
 - **Deleted orders can be restored:** Orders has a Deleted tab (admin only) with a Restore button. Restoring brings back the same order number, items and totals and re-deducts stock. Deleting still needs the cancellation PIN.
 - **Reports and Expenses** have a **Yesterday** range.
+
+## Items, descriptions and sides
+- The menu now says **items** everywhere (not dishes), because it covers tea, water, sodas and other drinks as well as food. Quantities no longer say "plates".
+- **Description:** every item has a description box in Menu (and when adding an item). Customers see it on the item and under its name, and can search by ingredient. Menu shows how many items still need one.
+- **Sides are part of a meal:** the picker says "Comes with your meal", sides are never charged or counted as separate meals, and orders read "Pilau with Rice, Posho". A menu item whose name matches a side (for example an item called "Rice") is hidden from customers and cannot be ordered on its own online. Staff can still sell it at the till.
+- The group headings (Starches, Vegetables...) are centred and bold.

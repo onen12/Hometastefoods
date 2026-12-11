@@ -265,3 +265,11 @@ input,select,textarea{font-size:16px}img,svg,video{max-width:100%}
 .ppl{display:grid;gap:8px;max-height:46vh;overflow:auto}.ppc{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;text-align:left}.ppc small{display:block;color:var(--mut)}
 .wlist{display:grid;max-height:50vh;overflow:auto}.wtx{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.wtx small{display:block;color:var(--mut)}
 .wtx .neg{color:#c92a2a}.wtx .pos{color:var(--ok)}.wbal{font-size:22px;color:var(--brand)}.wcard .row{align-items:center}
+
+/* v8: available balance on the customer dashboard */
+.balpill{display:grid;gap:0;text-align:right;padding:5px 12px;border-radius:12px;background:#fff1e0;color:var(--brand);line-height:1.15;flex:0 0 auto}
+.balpill small{font-size:10.5px;font-weight:600;opacity:.85}.balpill b{font-size:14px;font-weight:800}
+.obal{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:linear-gradient(135deg,var(--brand),#ff9a3c);color:#fff;border:0}
+.obal span{display:inline-flex;align-items:center;gap:8px;font-weight:600}.obal b{font-size:20px;font-weight:800}
+.wbalw{display:grid;text-align:right}.wbalw small{color:var(--mut);font-size:11px}
+@media(max-width:380px){.balpill small{display:none}}

@@ -142,3 +142,4 @@ The default logo and app icons come from `public/logo-full.png`, `public/logo-ma
 - **At the till:** the **Prepaid account** button lets cashiers charge a prepaid customer by name or phone.
 - Prepaid orders can't be switched to another payment method; cancel them to refund instead.
 - **Reports and Excel:** Prepaid account appears as a payment method, and "Prepaid top-ups" shows money received in advance (it is not counted as sales until the customer orders).
+- **Available balance on the customer dashboard:** prepaid customers see "Available balance" in the header of every screen (tap it to open their account), as a banner at the top of My orders, on the home page and in Profile. It updates right after each order, cancellation or top-up. Other customers and guests never see it.

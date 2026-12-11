@@ -60,3 +60,7 @@ create table if not exists expenses(id serial primary key,spent_on date not null
 create index if not exists expenses_idx on expenses(spent_on);
 create table if not exists deleted_orders(order_id integer primary key,data jsonb not null,items jsonb not null default '[]',deleted_by text,deleted_at timestamptz default now());
 alter table products add column if not exists description text default '';
+alter table customers add column if not exists prepaid boolean not null default false;
+alter table customers add column if not exists balance integer not null default 0;
+create table if not exists wallet_tx(id serial primary key,customer_id integer not null references customers(id) on delete cascade,amount integer not null,kind text not null,order_id integer,note text default '',balance_after integer not null,created_by text,created_at timestamptz default now());
+create index if not exists wallet_tx_c on wallet_tx(customer_id,id desc);

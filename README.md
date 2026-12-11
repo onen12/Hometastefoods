@@ -128,3 +128,17 @@ The default logo and app icons come from `public/logo-full.png`, `public/logo-ma
 - **Description:** every item has a description box in Menu (and when adding an item). Customers see it on the item and under its name, and can search by ingredient. Menu shows how many items still need one.
 - **Sides are part of a meal:** the picker says "Comes with your meal", sides are never charged or counted as separate meals, and orders read "Pilau with Rice, Posho". A menu item whose name matches a side (for example an item called "Rice") is hidden from customers and cannot be ordered on its own online. Staff can still sell it at the till.
 - The group headings (Starches, Vegetables...) are centred and bold.
+
+## Side dish dropdown
+- On local foods the item sheet has **All foods** and a **Side dish** button side by side. Tapping Side dish opens a dropdown of the available side dishes; customers can pick any number. They are optional and part of the meal (no extra charge).
+- Set the list in **Settings, Side dishes** (comma separated, e.g. `Beans, Greens, G-nut sauce`), or as admin tap Side dish on any local food and use **Add a side dish**. If the list is empty, customers don't see the button.
+- The choice is saved with the meal (`Pilau with Rice, Posho · Side dish: Beans`) and shows on the cart, order, receipt, rider screen and Excel. The same meal with a different side dish is a separate cart line.
+- A menu item whose name matches a side or side dish is hidden from customers and cannot be ordered on its own online.
+
+## Prepaid customers
+- **Admin > Customers:** each customer has a **Prepaid ON/OFF** button. For prepaid customers you also get **Top up** (money received, with a note) and **History** (every top-up, order, refund and correction, with who did it and the balance after). A correction (deduct) needs a note and can never take the balance below zero.
+- **Customer site:** a prepaid customer sees a **Prepaid account** payment option (selected automatically) showing their balance. Placing an order takes the total from the balance at once and the order is marked paid. If the balance is too low the order is refused with a clear message and the cart is kept; they can still choose cash or mobile money. Their balance shows on the home page and Profile (with recent history).
+- **Cancel, reject or delete** a prepaid order and the money goes straight back to the account. **Restoring** a deleted prepaid order charges the account again (refused if the balance is too low, so top up first).
+- **At the till:** the **Prepaid account** button lets cashiers charge a prepaid customer by name or phone.
+- Prepaid orders can't be switched to another payment method; cancel them to refund instead.
+- **Reports and Excel:** Prepaid account appears as a payment method, and "Prepaid top-ups" shows money received in advance (it is not counted as sales until the customer orders).

@@ -289,3 +289,6 @@ input,select,textarea{font-size:16px}img,svg,video{max-width:100%}
 .reqrow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.reqrow:first-of-type{border-top:0}
 .pdot{margin-left:auto;background:#e03131;color:#fff;border-radius:99px;font-style:normal;font-size:11px;font-weight:800;padding:1px 7px}
 .ckrow{display:flex;gap:10px;align-items:flex-start;margin-top:12px}.ckrow small{display:block;color:var(--mut)}
+
+/* v11: priced side dishes */
+.ck .dp{margin-left:auto;padding-left:8px;color:var(--brand);font-weight:700;white-space:nowrap}

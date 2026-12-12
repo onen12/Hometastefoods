@@ -280,3 +280,12 @@ input,select,textarea{font-size:16px}img,svg,video{max-width:100%}
 .splan{margin:0 0 16px;display:grid;gap:8px;border:2px solid var(--brand);background:#fffaf4}.splan.off{border-color:var(--line);background:#fff}.splan h3{font-size:18px}
 .ppbadge.stu{background:#e6efff;color:#2457c5}
 .sheet-note{color:var(--mut)}
+
+/* v10: apply for a student plan, applications, clear test data */
+.promo2{background:linear-gradient(135deg,#fff7ec,#ffe8cf);border-color:#ffc58a}.promo2 .pico{width:48px;height:48px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center}.promo2 .btn.sm{width:auto;justify-self:start;padding:0 20px}
+.splan .lnk{justify-self:start;color:var(--brand);font-weight:700;padding:4px 0}
+.ptab{display:grid;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}.prow{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);text-align:right}.prow:first-child{border-top:0}.prow>span{text-align:left;display:grid}.prow small{color:var(--mut)}.prow[head]{background:#fff7ef;font-size:12px}
+.pinc{display:grid;gap:6px;padding:12px;border-radius:14px;background:#f7f3ee}.pinc h4{margin:0}
+.reqrow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.reqrow:first-of-type{border-top:0}
+.pdot{margin-left:auto;background:#e03131;color:#fff;border-radius:99px;font-style:normal;font-size:11px;font-weight:800;padding:1px 7px}
+.ckrow{display:flex;gap:10px;align-items:flex-start;margin-top:12px}.ckrow small{display:block;color:var(--mut)}

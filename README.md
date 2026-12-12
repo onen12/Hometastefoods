@@ -143,3 +143,15 @@ The default logo and app icons come from `public/logo-full.png`, `public/logo-ma
 - Prepaid orders can't be switched to another payment method; cancel them to refund instead.
 - **Reports and Excel:** Prepaid account appears as a payment method, and "Prepaid top-ups" shows money received in advance (it is not counted as sales until the customer orders).
 - **Available balance on the customer dashboard:** prepaid customers see "Available balance" in the header of every screen (tap it to open their account), as a banner at the top of My orders, on the home page and in Profile. It updates right after each order, cancellation or top-up. Other customers and guests never see it.
+
+## Customer types, student plans, Glovo
+- **Normal customers** order online or dine in as before. **Prepaid customers** pay from their account balance (see Prepaid customers). **Student plan** customers buy a plan and are served meals against it.
+- **Student plans** (Admin or cashier > Student plans):
+  - Admin taps **Sell a plan**: pick the student, Weekly / Monthly / Semester, Lunch / Supper / Both, and how they paid. The price fills in from Settings (weekly 40,000 or 80,000; monthly 160,000 or 320,000; semester 650,000 or 1,280,000) and the period from the day counts (7, 30 and 120 days). Both can be changed per sale.
+  - **New student** creates an account for someone without the app and shows a generated password to hand over.
+  - Each covered meal can be served once a day. Cashiers press **Serve lunch / Serve supper** and pick the food; students can also order their meal from the app (a card on the home page). Every meal includes a glass of water and weekend meals include a soft drink (soda or juice).
+  - The menu is set in Settings > Student plans: Monday to Friday foods plus Peas / Beans / G.nuts; Saturday and Sunday stews and soft drinks.
+  - Admin can serve for an earlier date (for catching up records). Cancelling or rejecting a plan meal frees it again.
+  - Plan sales count as income on the day they are sold; the meals served are free orders so they never inflate sales. Reports show plans sold, meals served, and net profit includes plan sales.
+- **Glovo** (Glovo nav): **Record Glovo order** opens the item picker; choose the foods, add the Glovo order number and date, save. It stays **Awaiting payment** and is not counted as sales. When Glovo pays, admin taps **Mark as paid** (enter the amount actually received and the date) or ticks several orders and marks them paid together. Reconciled orders then count as sales on the payment date; any difference (Glovo commission) is shown in Reports and Excel. **Undo** puts an order back to awaiting payment. Glovo orders have no packing fee and cannot be paid at the till.
+- **Customers page:** filter by All / Normal / Prepaid / Student plan, search, **New customer**, **Clear balance** (one customer) and **Clear all prepaid balances** (needs the cancellation PIN). Every clear is recorded in the customer's history.

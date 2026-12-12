@@ -64,3 +64,11 @@ alter table customers add column if not exists prepaid boolean not null default 
 alter table customers add column if not exists balance integer not null default 0;
 create table if not exists wallet_tx(id serial primary key,customer_id integer not null references customers(id) on delete cascade,amount integer not null,kind text not null,order_id integer,note text default '',balance_after integer not null,created_by text,created_at timestamptz default now());
 create index if not exists wallet_tx_c on wallet_tx(customer_id,id desc);
+alter table orders add column if not exists glovo_ref text default '';
+alter table orders add column if not exists glovo_billed integer;
+alter table orders add column if not exists plan_id integer;
+alter table orders add column if not exists plan_date date;
+alter table orders add column if not exists plan_meal text;
+create table if not exists student_plans(id serial primary key,customer_id integer not null references customers(id) on delete cascade,kind text not null,meals text not null,start_date date not null,end_date date not null,price integer not null,method text,note text default '',status text not null default 'active',created_by text,created_at timestamptz default now(),cancelled_at timestamptz,cancel_note text);
+create index if not exists student_plans_c on student_plans(customer_id);
+create table if not exists plan_meals(id serial primary key,plan_id integer not null references student_plans(id) on delete cascade,customer_id integer not null references customers(id) on delete cascade,meal_date date not null,meal text not null,order_id integer,created_at timestamptz default now(),unique(customer_id,meal_date,meal));

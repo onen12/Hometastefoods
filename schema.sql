@@ -74,3 +74,4 @@ create index if not exists student_plans_c on student_plans(customer_id);
 create table if not exists plan_meals(id serial primary key,plan_id integer not null references student_plans(id) on delete cascade,customer_id integer not null references customers(id) on delete cascade,meal_date date not null,meal text not null,order_id integer,created_at timestamptz default now(),unique(customer_id,meal_date,meal));
 create table if not exists plan_requests(id serial primary key,customer_id integer not null references customers(id) on delete cascade,kind text not null,meals text not null,start_date date not null,price integer not null,note text default '',status text not null default 'pending',created_at timestamptz default now(),handled_by text,handled_at timestamptz,plan_id integer,decline_note text);
 create index if not exists plan_requests_c on plan_requests(customer_id,status);
+alter table products add column if not exists side_only boolean not null default false;

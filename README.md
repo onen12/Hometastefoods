@@ -126,14 +126,14 @@ The default logo and app icons come from `public/logo-full.png`, `public/logo-ma
 ## Items, descriptions and sides
 - The menu now says **items** everywhere (not dishes), because it covers tea, water, sodas and other drinks as well as food. Quantities no longer say "plates".
 - **Description:** every item has a description box in Menu (and when adding an item). Customers see it on the item and under its name, and can search by ingredient. Menu shows how many items still need one.
-- **Sides are part of a meal:** the picker says "Comes with your meal", sides are never charged or counted as separate meals, and orders read "Pilau with Rice, Posho". A menu item whose name matches a side (for example an item called "Rice") is hidden from customers and cannot be ordered on its own online. Staff can still sell it at the till.
+- **Sides are part of a meal:** the picker says "Comes with your meal", sides are never charged or counted as separate meals, and orders read "Pilau with Rice, Posho". Items are never hidden by name; tick Side only on an item in Menu to keep it off the customers' menu.
 - The group headings (Starches, Vegetables...) are centred and bold.
 
 ## Side dish dropdown
 - On local foods the item sheet has **All foods** and a **Side dish** button side by side. Tapping Side dish opens a dropdown of the available side dishes; customers can pick any number. They are optional and part of the meal (no extra charge).
 - Set the list in **Settings, Side dishes** (comma separated, e.g. `Beans, Greens, G-nut sauce`), or as admin tap Side dish on any local food and use **Add a side dish**. If the list is empty, customers don't see the button.
 - The choice is saved with the meal (`Pilau with Rice, Posho · Side dish: Beans`) and shows on the cart, order, receipt, rider screen and Excel. The same meal with a different side dish is a separate cart line.
-- A menu item whose name matches a side or side dish is hidden from customers and cannot be ordered on its own online.
+- Items are never hidden by name: an item called Beans can be both a side dish and an item sold on its own. To keep an item off the customers' menu, tick **Side only** on that item in Menu.
 
 ## Prepaid customers
 - **Admin > Customers:** each customer has a **Prepaid ON/OFF** button. For prepaid customers you also get **Top up** (money received, with a note) and **History** (every top-up, order, refund and correction, with who did it and the balance after). A correction (deduct) needs a note and can never take the balance below zero.
@@ -170,3 +170,6 @@ The default logo and app icons come from `public/logo-full.png`, `public/logo-ma
 - Prepaid customers (and anyone with credit left) get a card on the **home page** and a full version on **Profile**: restaurant name, a Prepaid / Credit tag, the available balance, the account holder and an account number (PP- followed by their customer number). Tapping the home card opens Profile.
 - The card turns **red with a Low balance tag** (and Profile shows a warning) when the balance falls below the limit set in **Settings > Warn prepaid customers when their balance falls below** (UGX 5,000 by default, 0 turns it off).
 - Profile also shows **Spent this month / Topped up this month**, a **How to top up** panel with your MTN and Airtel merchant codes and phone number, and **Recent activity** (orders with their number, top-ups, refunds and corrections, each with the balance after).
+
+## Side only (fix)
+- Earlier versions hid any menu item whose name matched a side or side dish (for example Beans). That has been removed: **every item is visible to customers unless you tick Side only** on it in Menu. Staff and the till always see every item.

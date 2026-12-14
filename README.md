@@ -178,4 +178,9 @@ The default logo and app icons come from `public/logo-full.png`, `public/logo-ma
 - **Hero:** the restaurant name is set large in a stacked wordmark (Bricolage Grotesque), beside an enamel plate that cycles through your real item photos with steam rising. Tap the plate's tag to open that item. The hero's glow follows the time of day in Kampala (morning light, midday sun, evening ember, night) and its line changes with it. The intro plays once per visit and everything respects the phone's reduced-motion setting.
 - **Add photos to make it shine:** the plate shows items that have a photo (offers first, up to six). Items without photos are skipped, so upload photos in Menu for your best dishes.
 - **Categories** are a swipeable row of round plates. Below the item rows are **Order your way** (choose, pay, eat) and **Visit us** (tap-to-call for each phone number, WhatsApp, directions and social links, all taken from Settings).
-- Colours: banana-leaf green, millet gold and enamel white, with your orange kept for action buttons.
+- Colours: your brand orange in deep and bright shades (every card with white text passes contrast), with millet gold and enamel white accents.
+
+## Bigger item cards
+- Menu items are larger everywhere customers browse: taller photos, 16px names and prices, a bigger add button.
+- On the home page each category shows its items as large cards in **two rows** that you swipe sideways (on wide screens they wrap into a normal grid). Category pages and search results are a two-column grid of large cards on phones.
+- Fixed: the student plan card on the home page had white text on a pale background; it is now a dark orange card with clearly readable text.

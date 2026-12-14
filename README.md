@@ -173,3 +173,9 @@ The default logo and app icons come from `public/logo-full.png`, `public/logo-ma
 
 ## Side only (fix)
 - Earlier versions hid any menu item whose name matched a side or side dish (for example Beans). That has been removed: **every item is visible to customers unless you tick Side only** on it in Menu. Staff and the till always see every item.
+
+## Premium home page
+- **Hero:** the restaurant name is set large in a stacked wordmark (Bricolage Grotesque), beside an enamel plate that cycles through your real item photos with steam rising. Tap the plate's tag to open that item. The hero's glow follows the time of day in Kampala (morning light, midday sun, evening ember, night) and its line changes with it. The intro plays once per visit and everything respects the phone's reduced-motion setting.
+- **Add photos to make it shine:** the plate shows items that have a photo (offers first, up to six). Items without photos are skipped, so upload photos in Menu for your best dishes.
+- **Categories** are a swipeable row of round plates. Below the item rows are **Order your way** (choose, pay, eat) and **Visit us** (tap-to-call for each phone number, WhatsApp, directions and social links, all taken from Settings).
+- Colours: banana-leaf green, millet gold and enamel white, with your orange kept for action buttons.

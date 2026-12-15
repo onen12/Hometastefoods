@@ -284,6 +284,25 @@ app.post('/api/admin/clear-data',auth('admin'),W(async(q,r)=>{if(q.body.confirm!
   if(q.body.glovo){out.glovo=(await c.query("delete from orders where source='glovo'")).rowCount;await c.query("delete from deleted_orders where data->>'source'='glovo'")}
   if(q.body.prepaid){out.prepaid_orders=(await c.query("delete from orders where method='prepaid'")).rowCount;await c.query("delete from deleted_orders where data->>'method'='prepaid'");out.ledger=(await c.query('delete from wallet_tx')).rowCount;out.balances=(await c.query('update customers set balance=0 where balance<>0')).rowCount;if(q.body.prepaid_off)await c.query('update customers set prepaid=false')}
   await c.query('commit');r.json(out)}catch(e){await c.query('rollback');throw e}finally{c.release()}}));
+app.get('/api/dashboard',auth('admin'),W(async(q,r)=>{const P=PD.replace('paid_at','o.paid_at'),np=" and coalesce(o.method,'')<>'plan'",one=async s=>(await db.query(s)).rows[0],many=async s=>(await db.query(s)).rows,Mo=`date_trunc('month',${K})::date`;
+ const[today,yest,hours,methods,top,kitchen,unpaid,recent,apps,gdue,low,prepaid,plans,msales,mplans,mexp]=await Promise.all([
+  one(`select count(*)::int as n,coalesce(sum(o.total),0)::int as sum from orders o where o.status='paid'${np} and ${P}=${K}`),
+  one(`select count(*)::int as n,coalesce(sum(o.total),0)::int as sum from orders o where o.status='paid'${np} and ${P}=(${K}-1)`),
+  many(`select h::int as hour,coalesce(sum(o.total),0)::int as sum from generate_series(0,23) h left join orders o on o.status='paid'${np} and ${P}=${K} and extract(hour from o.paid_at at time zone 'Africa/Kampala')=h group by h order by h`),
+  many(`select o.method,count(*)::int as n,coalesce(sum(o.total),0)::int as sum from orders o where o.status='paid'${np} and ${P}=${K} group by 1 order by 3 desc`),
+  many(`select i.name,sum(i.qty)::int as qty from order_items i join orders o on o.id=i.order_id where o.status='paid'${np} and ${P}=${K} group by 1 order by 2 desc,1 limit 5`),
+  one("select count(*)::int as n from orders where status<>'cancelled' and stage in ('received','preparing')"),
+  one("select count(*)::int as n,coalesce(sum(total),0)::int as sum from orders where status='open' and coalesce(source,'')<>'glovo'"),
+  many("select id,customer,total,status,stage,method,source,order_type,to_char(created_at at time zone 'Africa/Kampala','HH24:MI') as at from orders order by id desc limit 8"),
+  one("select count(*)::int as n from plan_requests where status='pending'"),
+  one("select count(*)::int as n,coalesce(sum(total),0)::int as sum from orders where source='glovo' and status='open'"),
+  many("select name,stock from products where active and stock is not null and stock<=5 order by stock,name limit 6"),
+  one("select coalesce(sum(balance),0)::int as sum,(count(*) filter (where balance>0))::int as n from customers"),
+  one(`select (count(*) filter (where start_date<=${K} and end_date>=${K}))::int as active,(count(*) filter (where start_date<=${K} and end_date>=${K} and end_date<=${K}+6))::int as ending from student_plans where status='active'`),
+  one(`select coalesce(sum(o.total),0)::int as sum from orders o where o.status='paid'${np} and ${P}>=${Mo} and ${P}<=${K}`),
+  one(`select coalesce(sum(price),0)::int as sum from student_plans where status<>'cancelled' and (created_at at time zone 'Africa/Kampala')::date>=${Mo}`),
+  one(`select coalesce(sum(amount),0)::int as sum from expenses where spent_on>=${Mo} and spent_on<=${K}`)]);
+ r.json({today,yesterday:yest,hours,methods,top,kitchen:kitchen.n,unpaid,recent,apps:apps.n,glovo:gdue,low,prepaid,plans,month:{sales:msales.sum,plans:mplans.sum,expenses:mexp.sum,net:msales.sum+mplans.sum-mexp.sum}})}));
 app.get('/api/plans',auth('nowaiter'),W(async(q,r)=>{const d=kd(),rows=(await db.query(`${PSQL} order by p.end_date desc,p.id desc limit 500`)).rows.map(p=>({...p,state:p.status=='cancelled'?'cancelled':p.end_date<d?'expired':p.start_date>d?'upcoming':'active',days_left:Math.round((Date.parse(p.end_date)-Date.parse(d))/864e5)+1}));r.json({date:d,menu:await planMenu(d),plans:rows})}));
 async function createPlan(b,userId){const C=await cfg(),kind=String(b.kind),meals=String(b.meals);
  if(!PLAN_KINDS[kind])throw bad('Choose weekly, monthly or semester');if(!['lunch','supper','both'].includes(meals))throw bad('Choose lunch, supper or both');if(!PM.includes(b.method))throw bad('Choose how it was paid');

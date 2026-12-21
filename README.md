@@ -126,14 +126,14 @@ The default logo and app icons come from `public/logo-full.png`, `public/logo-ma
 ## Items, descriptions and sides
 - The menu now says **items** everywhere (not dishes), because it covers tea, water, sodas and other drinks as well as food. Quantities no longer say "plates".
 - **Description:** every item has a description box in Menu (and when adding an item). Customers see it on the item and under its name, and can search by ingredient. Menu shows how many items still need one.
-- **Sides are part of a meal:** the picker says "Comes with your meal", sides are never charged or counted as separate meals, and orders read "Pilau with Rice, Posho". A menu item whose name matches a side (for example an item called "Rice") is hidden from customers and cannot be ordered on its own online. Staff can still sell it at the till.
+- **Sides are part of a meal:** the picker says "Comes with your meal", sides are never charged or counted as separate meals, and orders read "Pilau with Rice, Posho". Items are never hidden by name; tick Side only on an item in Menu to keep it off the customers' menu.
 - The group headings (Starches, Vegetables...) are centred and bold.
 
 ## Side dish dropdown
 - On local foods the item sheet has **All foods** and a **Side dish** button side by side. Tapping Side dish opens a dropdown of the available side dishes; customers can pick any number. They are optional and part of the meal (no extra charge).
 - Set the list in **Settings, Side dishes** (comma separated, e.g. `Beans, Greens, G-nut sauce`), or as admin tap Side dish on any local food and use **Add a side dish**. If the list is empty, customers don't see the button.
 - The choice is saved with the meal (`Pilau with Rice, Posho · Side dish: Beans`) and shows on the cart, order, receipt, rider screen and Excel. The same meal with a different side dish is a separate cart line.
-- A menu item whose name matches a side or side dish is hidden from customers and cannot be ordered on its own online.
+- Items are never hidden by name: an item called Beans can be both a side dish and an item sold on its own. To keep an item off the customers' menu, tick **Side only** on that item in Menu.
 
 ## Prepaid customers
 - **Admin > Customers:** each customer has a **Prepaid ON/OFF** button. For prepaid customers you also get **Top up** (money received, with a note) and **History** (every top-up, order, refund and correction, with who did it and the balance after). A correction (deduct) needs a note and can never take the balance below zero.
@@ -165,3 +165,34 @@ The default logo and app icons come from `public/logo-full.png`, `public/logo-ma
 - **Side dishes now have prices.** In Settings > Side dishes write each one with its price, e.g. `Beans=3000, Greens=2000, G-nut sauce=2500` (no price means free). Customers see the price next to each side dish in the dropdown, and the Add to cart button, cart, order and receipt all include it. Admin can also add a side dish with its price straight from the dropdown on any local food.
 - **Packing for side dishes:** every side dish on a takeaway or delivery order adds a packing fee (UGX 500 by default, for each side dish and each portion; change it in Settings > Packing fee for each side dish). Dine-in orders have no packing.
 - **Glovo orders now include packing**, because Glovo's price doesn't. The Glovo cart shows an editable Packing line, filled in automatically from the food packing fee plus the side dish packing; staff can change or zero it. It is part of the order total and is shown on the Glovo list.
+
+## Prepaid money card
+- Prepaid customers (and anyone with credit left) get a card on the **home page** and a full version on **Profile**: restaurant name, a Prepaid / Credit tag, the available balance, the account holder and an account number (PP- followed by their customer number). Tapping the home card opens Profile.
+- The card turns **red with a Low balance tag** (and Profile shows a warning) when the balance falls below the limit set in **Settings > Warn prepaid customers when their balance falls below** (UGX 5,000 by default, 0 turns it off).
+- Profile also shows **Spent this month / Topped up this month**, a **How to top up** panel with your MTN and Airtel merchant codes and phone number, and **Recent activity** (orders with their number, top-ups, refunds and corrections, each with the balance after).
+
+## Side only (fix)
+- Earlier versions hid any menu item whose name matched a side or side dish (for example Beans). That has been removed: **every item is visible to customers unless you tick Side only** on it in Menu. Staff and the till always see every item.
+
+## Premium home page
+- **Hero:** the restaurant name is set large in a stacked wordmark (Bricolage Grotesque), beside an enamel plate that cycles through your real item photos with steam rising. Tap the plate's tag to open that item. The hero's glow follows the time of day in Kampala (morning light, midday sun, evening ember, night) and its line changes with it. The intro plays once per visit and everything respects the phone's reduced-motion setting.
+- **Add photos to make it shine:** the plate shows items that have a photo (offers first, up to six). Items without photos are skipped, so upload photos in Menu for your best dishes.
+- **Categories** are a swipeable row of round plates. Below the item rows are **Order your way** (choose, pay, eat) and **Visit us** (tap-to-call for each phone number, WhatsApp, directions and social links, all taken from Settings).
+- Colours: your brand orange in deep and bright shades (every card with white text passes contrast), with millet gold and enamel white accents.
+
+## Bigger item cards
+- Menu items are larger everywhere customers browse: taller photos, 16px names and prices, a bigger add button.
+- On the home page each category shows its items as large cards in **two rows** that you swipe sideways (on wide screens they wrap into a normal grid). Category pages and search results are a two-column grid of large cards on phones.
+- Fixed: the student plan card on the home page had white text on a pale background; it is now a dark orange card with clearly readable text.
+
+## Premium admin dashboard
+- **Dashboard** is the first page admins see after signing in (cashiers and waitresses still land on the till). It shows today's sales in large type with a plain-words comparison with yesterday and a bar for each hour of the day, orders paid and the average order, this month's net profit (sales plus student plans minus expenses, the same figure as Reports), how people paid today, a **Needs your attention** list (student plan applications, orders in the kitchen, unpaid open orders, Glovo awaiting payment, low stock, prepaid money held, student plans running), the latest orders and today's best sellers. Every row opens the page where you act on it, and there are quick buttons for a new order, a Glovo order, selling a plan and adding an expense. It refreshes every minute and whenever orders change.
+- **Staff app look:** a darker sidebar with an ember glow, pages grouped under Overview, Service, Business, Team and setup and Account, a card showing who is signed in, Bricolage headings, softer cards, and a redesigned staff sign-in screen.
+
+## Organised admin pages
+- **Why things overlapped:** several admin pages (Menu items, customer rows, the customer profile, the sidebar footer) used layout classes that had no styling at all, so images, names and buttons stacked on top of each other. They are now styled, and a test fails if any class used by the staff app has no styling.
+- **Customers:** each customer is one tidy row: avatar, full name and phone on their own, three figures (Orders, Total spent, Prepaid balance) and a few labelled buttons (Profile, Prepaid ON/OFF, Top up, Call, WhatsApp). Tap **Profile** (or the name) for the full profile: name, phone, customer since, orders, total spent, average order, prepaid balance, last order, student plan, recent orders and prepaid activity, plus every action (Top up, Clear balance, Wallet history, Message, Reset password, Call, WhatsApp).
+- **Menu:** Items and Categories tabs. Each item is one compact row (picture, name, category and price, status tags) with an **Edit** button that opens its full form; opening another closes the first. Filter by category or search by name. **Add an item** is a collapsed box. Categories are rows with a packing fee box.
+- **Settings:** split into labelled sections (Business, Payments, Delivery and packing, Sides and side dishes, Student plans, Orders and receipts, Security, Data tools), each with a one-line explanation, a jump bar at the top, and one **Save settings** bar pinned to the bottom.
+- **Sidebar:** a scrolling page list with a pinned footer showing who is signed in and labelled Alerts / Install / Sign out buttons, so they never sit on top of the menu.
+- **New order (till):** the payment buttons and Dine in / Take away options are now simple rows that wrap, so icons always sit above their labels.

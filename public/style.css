@@ -545,3 +545,21 @@ main>.pg>h2{font-family:var(--disp);font-size:clamp(26px,3vw,34px);letter-spacin
 /* v17b: field sizing, phone jump bar */
 .fgrid>.fld2{flex:1 1 250px}.fld2 input,.fld2 select,.fld2 textarea{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
 @media(max-width:560px){.snav{flex-wrap:nowrap;overflow-x:auto;margin-right:-18px;padding-right:18px;scrollbar-width:none}.snav::-webkit-scrollbar{height:0}.snav .chip{flex:0 0 auto}}
+
+/* ===== sidebar auto-hide ===== */
+.npin{display:none}
+/* phones and tablets: hidden until the menu button is tapped */
+@media(max-width:1024px){.app nav{display:none}body.nv .app nav{display:flex}}
+/* mouse screens: icon strip that opens on hover or keyboard focus, unless pinned */
+@media(min-width:1025px){
+.npin{display:grid;place-items:center;margin-left:auto;flex:0 0 32px;height:32px;border-radius:10px;color:#d8cbc1}.app nav .npin{width:32px;padding:0;justify-content:center}.npin[aria-pressed=true]{background:rgba(255,255,255,.14);color:#fff}}
+@media(min-width:1025px) and (hover:hover){
+body:not(.pinned) .app{grid-template-columns:76px minmax(0,1fr)}
+body:not(.pinned) .app nav{width:260px;z-index:30;align-self:start;transition:width .18s ease}
+body:not(.pinned) .app nav:not(:hover):not(:has(:focus-visible)){width:76px;overflow:hidden;padding-left:10px;padding-right:10px;
+ .nb{justify-content:center;padding-left:0;padding-right:0}.nb>div,.npin,.nl button span,.ucard div,.nfa span{display:none}
+ .nl{overflow-x:hidden;scrollbar-width:none}.ng{font-size:0;margin:8px 10px;border-top:1px solid rgba(255,255,255,.12)}
+ .nl button{justify-content:center;padding-left:0;padding-right:0;position:relative}.nl .bdg{position:absolute;top:2px;right:4px;margin:0}
+ .ucard{justify-content:center;padding:8px 0}.nfa{flex-direction:column}}
+}
+.kmonth{display:grid;gap:6px;align-content:start;justify-items:start}

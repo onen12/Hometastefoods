@@ -575,3 +575,8 @@ body:has(#priv) main{padding-bottom:110px}body.nv #priv{display:none}
 .sico{width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--deep);display:grid;place-items:center}
 .setpg [id^=sec-]:not(.cur),.setpg[data-open=""] .sback,.setpg:not([data-open=""]) .smenu,.setpg:is([data-open=""],[data-open=security],[data-open=data]) .savebar{display:none}
 .setpg .sback{margin:4px 0 12px}
+
+/* ===== pull to refresh ===== */
+#ptr{position:fixed;left:50%;top:0;z-index:80;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:#fff;color:var(--deep);font-weight:700;font-size:13px;box-shadow:0 8px 22px rgba(0,0,0,.2);opacity:0;pointer-events:none;transform:translate(-50%,0);margin-top:-6px;transition:opacity .15s}
+#ptr i{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--brand);border-right-color:transparent}
+#ptr.spin i{animation:ptrspin .7s linear infinite}@keyframes ptrspin{to{transform:rotate(360deg)}}

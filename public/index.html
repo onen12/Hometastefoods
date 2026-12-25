@@ -121,5 +121,7 @@ csend:run(async()=>{const i=$('#cmsg'),b=i.value.trim();if(!b)return;i.value='';
 document.addEventListener('input',e=>{const i=e.target.id;if(i=='q'){S.q=e.target.value;drawGrid()}if(i=='note')S.note=e.target.value;if(i=='addr')S.addr=e.target.value;if(i=='ins')S.ins=e.target.value;if(i=='cph')S.cph=e.target.value;if(i=='cmt')S.cmt=e.target.value;if(S.ap){if(i=='apn')S.ap.note=e.target.value;if(i=='aps'&&e.target.value)S.ap.start=e.target.value}});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='cmsg'){e.preventDefault();A.csend()}if(e.key=='Enter'&&e.target.id=='lsearch'){e.preventDefault();A.lsearch()}});
 document.addEventListener('submit',e=>{e.preventDefault();A.go()});
+window.canPull=()=>!['profile','contact','login'].includes(S.tab);
+window.pullRefresh=async()=>{[S.cfg,S.cats,S.prods]=await Promise.all([api('settings'),api('categories'),api('c/menu')]);cleanCart();render();loadWallet();loadPlan()};
 setInterval(cpoll,10000);setInterval(()=>{if(S.user&&S.tab=='contact')chatRefresh()},4000);setInterval(async()=>{if(S.user&&S.tab=='menu'&&!document.body.classList.contains('lock')){try{S.prods=await api('c/menu');drawGrid()}catch{}}},30000);boot();
 </script></body></html>

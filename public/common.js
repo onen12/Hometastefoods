@@ -137,3 +137,15 @@ ${M.drinks.length?`<div><h4>Soft drink <small>(choose one)</small></h4><div clas
 ${v.dateEdit?`<div><label>Serve for date (admin)</label><input id=sdate type=date value="${v.date}" max="${todayK()}"></div>`:''}
 <button class=btn data-a=${v.go} ${rdy?'':'disabled'}>${esc(v.cta)}</button></div></div></div>`}
 Object.assign(A,{sfood:v=>{const M=stuMenu(SV2.date),x=M.foods[+v];SV2.foods=M.foods.filter(y=>y==x?!SV2.foods.includes(y):SV2.foods.includes(y));stuRender()},smain:v=>{SV2.main=stuMenu(SV2.date).mains[+v]||'';stuRender()},sdrink:v=>{SV2.drink=stuMenu(SV2.date).drinks[+v]||'';stuRender()},stype:v=>{SV2.type=v;stuRender()}});
+
+/* pull down from the top of the page to refresh */
+(()=>{let x0,y0,d=0,on=false,busy=false,el;
+const box=()=>{if(!el){el=document.createElement('div');el.id='ptr';el.setAttribute('role','status');el.innerHTML='<i></i><span></span>';document.body.appendChild(el)}return el};
+const set=(px,text)=>{const b=box();b.style.transform=`translate(-50%,${px}px)`;b.style.opacity=px>0?1:0;b.lastChild.textContent=text};
+const blocked=t=>{if(busy||!window.pullRefresh||(window.canPull&&!canPull())||window.scrollY>0)return true;if(['lock','mlock','nv'].some(c=>document.body.classList.contains(c))||document.querySelector('.mo,.cart.open'))return true;
+ for(let e=t;e&&e!=document.body;e=e.parentElement){if(/INPUT|TEXTAREA|SELECT/.test(e.tagName)||e.scrollTop>0||e.tagName=='NAV')return true}return false};
+addEventListener('touchstart',e=>{on=e.touches.length==1&&!blocked(e.target);d=0;if(on){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
+addEventListener('touchmove',e=>{if(!on)return;const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;if(e.touches.length>1||window.scrollY>0||(!d&&Math.abs(dx)>Math.abs(dy))){on=false;set(0,'');return}d=Math.max(0,dy*.5);if(d>8)set(Math.min(d,100),d>=80?'Release to refresh':'Pull to refresh')},{passive:true});
+const end=async e=>{if(!on)return;on=false;if(d<80||e.type=='touchcancel'){if(d>8)set(0,'');return}busy=true;box().classList.add('spin');set(80,'Refreshing');
+ try{await pullRefresh()}catch(err){toast(err.message)}setTimeout(()=>{box().classList.remove('spin');set(0,'');busy=false},600)};
+addEventListener('touchend',end);addEventListener('touchcancel',end)})();

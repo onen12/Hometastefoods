@@ -563,3 +563,15 @@ body:not(.pinned) .app nav:not(:hover):not(:has(:focus-visible)){width:76px;over
  .ucard{justify-content:center;padding:8px 0}.nfa{flex-direction:column}}
 }
 .kmonth{display:grid;gap:6px;align-content:start;justify-items:start}
+
+/* ===== money privacy button ===== */
+#priv{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:99px;background:#24150c;color:#fff;font-weight:700;font-size:13px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+body:has(#priv) main{padding-bottom:110px}body.nv #priv{display:none}
+/* ===== customer profile: prepaid card and plans ===== */
+.mcard.off{filter:grayscale(.85)}.cp-plans{display:grid;gap:10px}
+/* ===== settings menu cards ===== */
+.smenu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.scard{display:grid;gap:8px;justify-items:start;align-content:start;text-align:left;min-width:0}.scard small{color:var(--mut)}
+.sico{width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--deep);display:grid;place-items:center}
+.setpg [id^=sec-]:not(.cur),.setpg[data-open=""] .sback,.setpg:not([data-open=""]) .smenu,.setpg:is([data-open=""],[data-open=security],[data-open=data]) .savebar{display:none}
+.setpg .sback{margin:4px 0 12px}

@@ -75,3 +75,7 @@ create table if not exists plan_meals(id serial primary key,plan_id integer not 
 create table if not exists plan_requests(id serial primary key,customer_id integer not null references customers(id) on delete cascade,kind text not null,meals text not null,start_date date not null,price integer not null,note text default '',status text not null default 'pending',created_at timestamptz default now(),handled_by text,handled_at timestamptz,plan_id integer,decline_note text);
 create index if not exists plan_requests_c on plan_requests(customer_id,status);
 alter table products add column if not exists side_only boolean not null default false;
+
+alter table products add column if not exists dishes text;
+alter table orders add column if not exists pack_type text;
+insert into settings(key,value) values('open','1'),('packing_pvc','2000'),('glovo_water','1500') on conflict(key) do nothing;
